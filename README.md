@@ -85,12 +85,15 @@ Do not upload your actual database password to GitHub.
 mvn spring-boot:run
 ```
 
+
+
 ### 5. Open the application
 
 Visit:
 
-```text
 http://localhost:8080
+
+---
 
 ## Application Screenshots
 
@@ -111,8 +114,6 @@ http://localhost:8080
 
 ### Career Assessment Results
 ![Career Assessment Results](screenshots/results.png)
-```
-
 ## Learning Outcomes
 
 Through this project, I gained practical experience in:

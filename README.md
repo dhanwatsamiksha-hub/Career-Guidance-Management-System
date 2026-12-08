@@ -91,6 +91,26 @@ Visit:
 
 ```text
 http://localhost:8080
+
+## Application Screenshots
+
+### Home Page
+![Disha Home Page](screenshots/home.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Student Profile
+![Student Profile](screenshots/profile.png)
+
+### Explore Careers
+![Explore Careers](screenshots/careers.png)
+
+### Career Assessment
+![Career Assessment](screenshots/assessment.png)
+
+### Career Assessment Results
+![Career Assessment Results](screenshots/results.png)
 ```
 
 ## Learning Outcomes

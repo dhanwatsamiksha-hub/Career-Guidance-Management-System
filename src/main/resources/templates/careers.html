@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Explore Careers | Disha</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a class="brand" href="/dashboard">✦ disha</a>
+
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/assessment">Assessment</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <p class="eyebrow">FIND YOUR DIRECTION</p>
+
+        <h1>Explore career paths</h1>
+
+        <p class="muted">
+            Discover careers that match your interests, skills and goals.
+        </p>
+
+        <!-- Career Search Section -->
+        <section style="margin: 25px 0;">
+
+            <input
+                type="text"
+                id="careerSearch"
+                placeholder="Search by career title, category or skills..."
+                aria-label="Search careers"
+                style="width:100%; padding:14px; border:1px solid #ccc;
+                       border-radius:8px; font-size:16px; margin-bottom:15px;"
+            >
+
+            <select
+                id="categoryFilter"
+                aria-label="Filter careers by category"
+                style="width:100%; padding:12px; border:1px solid #ccc;
+                       border-radius:8px; font-size:15px;"
+            >
+                <option value="all">All Categories</option>
+            </select>
+
+            <p id="resultCount" class="muted" aria-live="polite"
+               style="margin-top:12px;">
+            </p>
+
+        </section>
+
+        <!-- Career Cards -->
+        <section class="cards" id="careerCards">
+
+            <article
+                class="feature career-card"
+                th:each="career : ${careers}"
+                th:data-category="${career.category}"
+            >
+
+                <span th:text="${career.category}">CATEGORY</span>
+
+                <h3 th:text="${career.title}">Career</h3>
+
+                <p th:text="${career.description}">
+                    Description
+                </p>
+
+                <p>
+                    <b>Skills:</b>
+                    <span th:text="${career.skills}"></span>
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- No Results Message -->
+        <div
+            id="noResults"
+            style="display:none; text-align:center; padding:30px;"
+        >
+            <h3>No careers found!</h3>
+
+            <p class="muted">
+                Try another career name, skill or category.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Career Search JavaScript -->
+    <script>
+
+        const searchInput = document.getElementById("careerSearch");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const careerCards = document.querySelectorAll(".career-card");
+        const noResults = document.getElementById("noResults");
+        const resultCount = document.getElementById("resultCount");
+
+        // Automatically create category options from available careers
+        const categories = new Set();
+
+        careerCards.forEach(card => {
+            const category = card.dataset.category;
+
+            if (category && category.trim() !== "") {
+                categories.add(category.trim());
+            }
+        });
+
+        [...categories].sort().forEach(category => {
+            const option = document.createElement("option");
+
+            option.value = category.toLowerCase();
+            option.textContent = category;
+
+            categoryFilter.appendChild(option);
+        });
+
+        // Search and filter careers
+        function filterCareers() {
+
+            const searchText = searchInput.value.toLowerCase().trim();
+            const selectedCategory = categoryFilter.value.toLowerCase();
+
+            let visibleCount = 0;
+
+            careerCards.forEach(card => {
+
+                const title = card.querySelector("h3")?.textContent || "";
+                const category = card.dataset.category || "";
+                const description = card.querySelector("p")?.textContent || "";
+                const skills = card.querySelectorAll("p")[1]?.textContent || "";
+
+                const searchableText =
+                    (title + " " + category + " " +
+                     description + " " + skills).toLowerCase();
+
+                const matchesSearch = searchableText.includes(searchText);
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    category.toLowerCase().trim() === selectedCategory;
+
+                if (matchesSearch && matchesCategory) {
+
+                    card.style.display = "";
+                    visibleCount++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            // Update result count
+            resultCount.textContent =
+                "Showing " + visibleCount + " of " +
+                careerCards.length + " careers";
+
+            // Show message if no career matches
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+        // Listen for search and category changes
+        searchInput.addEventListener("input", filterCareers);
+
+        categoryFilter.addEventListener("change", filterCareers);
+
+        // Initial display
+        filterCareers();
+
+    </script>
+
+</body>
+</html>

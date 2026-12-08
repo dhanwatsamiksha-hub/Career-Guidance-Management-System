@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard | Disha</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="nav">
+    <a class="brand" href="/admin">✦ disha Admin</a>
+    <div>
+        <a href="/dashboard">Student Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <p class="eyebrow">ADMIN OVERVIEW</p>
+    <h1>Admin Dashboard</h1>
+    <p class="muted">Manage students and career opportunities.</p>
+
+    <div class="stats">
+
+        <article class="stat">
+            <span>Registered Users</span>
+            <strong th:text="${#lists.size(users)}">0</strong>
+        </article>
+
+        <article class="stat">
+            <span>Career Paths</span>
+            <strong th:text="${#lists.size(careers)}">0</strong>
+        </article>
+
+    </div>
+
+    <hr>
+
+    <!-- Student Management -->
+
+    <h2>Student Management</h2>
+
+    <input type="text"
+           id="studentSearch"
+           placeholder="Search students by name, email or branch..."
+           style="width:100%;padding:12px;margin-bottom:20px;">
+
+    <div class="panel" style="overflow-x:auto;">
+
+        <table style="width:100%;text-align:left;border-collapse:collapse;">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Branch</th>
+                    <th>Year</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable">
+
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.name}"></td>
+                    <td th:text="${u.email}"></td>
+                    <td th:text="${u.branch}"></td>
+                    <td th:text="${u.yearOfStudy}"></td>
+                    <td th:text="${u.role}"></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <hr>
+
+    <!-- Add Career -->
+
+    <h2>Add New Career</h2>
+
+    <div class="panel">
+
+        <form action="/admin/careers/add" method="post">
+
+            <label>Career Title</label>
+            <input type="text" name="title"
+                   placeholder="Example: Java Developer"
+                   required style="width:100%;padding:10px;">
+
+            <br><br>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Enter career description"
+                      required
+                      style="width:100%;padding:10px;"></textarea>
+
+            <br><br>
+
+            <label>Skills</label>
+            <input type="text" name="skills"
+                   placeholder="Java, OOP, SQL"
+                   required style="width:100%;padding:10px;">
+
+            <br><br>
+
+            <label>Category</label>
+            <input type="text" name="category"
+                   placeholder="Software Development"
+                   required style="width:100%;padding:10px;">
+
+            <br><br>
+
+            <button type="submit">Add Career</button>
+
+        </form>
+
+    </div>
+
+    <hr>
+
+    <!-- Career Management -->
+
+    <h2>Manage Career Paths</h2>
+
+    <div class="panel" style="overflow-x:auto;">
+
+        <table style="width:100%;text-align:left;border-collapse:collapse;">
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Skills</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="career : ${careers}">
+
+                    <td th:text="${career.title}"></td>
+
+                    <td th:text="${career.category}"></td>
+
+                    <td th:text="${career.skills}"></td>
+
+                    <td>
+
+                        <a th:href="@{/admin/careers/edit/{id}(id=${career.id})}">
+                            Edit
+                        </a>
+
+                        <form th:action="@{/admin/careers/delete/{id}(id=${career.id})}"
+                              method="post"
+                              style="display:inline;"
+                              onsubmit="return confirm('Delete this career?');">
+
+                            <button type="submit">Delete</button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<script>
+
+    const searchInput = document.getElementById("studentSearch");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        const rows = document.querySelectorAll("#studentTable tr");
+
+        rows.forEach(function (row) {
+
+            const rowText = row.innerText.toLowerCase();
+
+            row.style.display =
+                rowText.includes(searchValue) ? "" : "none";
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Career | Disha</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="nav">
+    <a class="brand" href="/admin">✦ disha Admin</a>
+    <div>
+        <a href="/admin">Back to Admin</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <p class="eyebrow">CAREER MANAGEMENT</p>
+
+    <h1>Edit Career</h1>
+
+    <div class="panel">
+
+        <form th:action="@{/admin/careers/update/{id}(id=${career.id})}"
+              method="post">
+
+            <label>Career Title</label>
+
+            <input type="text"
+                   name="title"
+                   th:value="${career.title}"
+                   required
+                   style="width:100%;padding:10px;">
+
+            <br><br>
+
+            <label>Description</label>
+
+            <textarea name="description"
+                      required
+                      style="width:100%;padding:10px;"
+                      th:text="${career.description}"></textarea>
+
+            <br><br>
+
+            <label>Skills</label>
+
+            <input type="text"
+                   name="skills"
+                   th:value="${career.skills}"
+                   required
+                   style="width:100%;padding:10px;">
+
+            <br><br>
+
+            <label>Category</label>
+
+            <input type="text"
+                   name="category"
+                   th:value="${career.category}"
+                   required
+                   style="width:100%;padding:10px;">
+
+            <br><br>
+
+            <button type="submit">Update Career</button>
+
+            <a href="/admin">Cancel</a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

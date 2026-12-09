@@ -77,7 +77,7 @@ $env:DB_USERNAME="disha_app"
 $env:DB_PASSWORD="YOUR_LOCAL_DATABASE_PASSWORD"
 ```
 
-Do not upload your actual database password to GitHub.
+
 
 ### 4. Run the application
 
